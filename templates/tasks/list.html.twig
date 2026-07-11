@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+        th { background: #f4f4f4; }
+        .status-new { color: #1a73e8; }
+        .status-in_progress { color: #f9a825; }
+        .status-done { color: #2e7d32; }
+        .status-pending { color: #757575; }
+        .status-cancelled { color: #c62828; }
+    </style>
+</head>
+<body>
+    <h1>Список задач</h1>
+
+    {% if tasks is empty %}
+        <p>Задачи не найдены.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Created at</th>
+                    <th>Updated at</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.id }}</td>
+                        <td>{{ task.title }}</td>
+                        <td>{{ task.description }}</td>
+                        <td class="status-{{ task.status.value }}">{{ task.status.value }}</td>
+                        <td>{{ task.createdAt|date('Y-m-d H:i:s') }}</td>
+                        <td>{{ task.updatedAt|date('Y-m-d H:i:s') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</body>
+</html>

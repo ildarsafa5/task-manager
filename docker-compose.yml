@@ -1,0 +1,14 @@
+services:
+  task-db:
+    image: postgres:15
+    container_name: task-db
+    environment:
+      POSTGRES_DB: ${TASK_DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - task-db_data:/var/lib/postgresql/data
+volumes:
+  task-db_data:
